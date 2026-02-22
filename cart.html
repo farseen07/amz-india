@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cart</title>
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<h2>My Cart</h2>
+<div id="cart-items"></div>
+<div id="checkout-section" style="margin-top: 20px;"></div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartItems = document.getElementById("cart-items");
+let checkoutSection = document.getElementById("checkout-section");
+
+function renderCart() {
+
+    cartItems.innerHTML = "";
+    checkoutSection.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty</p>";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+
+        let row = document.createElement("div");
+        row.style.display = "flex";
+        row.style.alignItems = "center";
+        row.style.marginBottom = "15px";
+        row.style.borderBottom = "1px solid #ccc";
+        row.style.paddingBottom = "10px";
+
+        row.innerHTML = `
+            <img src="${item.image}" alt="${item.name}" 
+            style="width:80px;height:80px;object-fit:cover;margin-right:10px;">
+
+            <div style="flex:1;">
+                <h4>${item.name}</h4>
+                <p>Price: $${item.price}</p>
+
+                <button onclick="decreaseQuantity(${index})">-</button>
+                <span style="margin:0 10px;">${item.quantity}</span>
+                <button onclick="increaseQuantity(${index})">+</button>
+
+                <p>Total: $${item.price * item.quantity}</p>
+                <button onclick="removeItem(${index})" 
+                style="color:red;">Remove</button>
+            </div>
+        `;
+
+        cartItems.appendChild(row);
+        total += item.price * item.quantity;
+    });
+
+    let totalDiv = document.createElement("h3");
+    totalDiv.textContent = "Total Amount: $" + total;
+    cartItems.appendChild(totalDiv);
+
+    let checkoutButton = document.createElement("button");
+    checkoutButton.textContent = "Checkout";
+    checkoutButton.style.padding = "10px 20px";
+    checkoutButton.style.fontSize = "16px";
+    checkoutButton.onclick = () => checkout(total);
+
+    checkoutSection.appendChild(checkoutButton);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function increaseQuantity(index) {
+    cart[index].quantity += 1;
+    renderCart();
+}
+
+function decreaseQuantity(index) {
+    if (cart[index].quantity > 1) {
+        cart[index].quantity -= 1;
+    } else {
+        cart.splice(index, 1);
+    }
+    renderCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+function checkout(total) {
+    let confirmOrder = confirm("Your total amount is $" + total + ".\nConfirm checkout?");
+    if (confirmOrder) {
+        alert("Thank you for your purchase!");
+        localStorage.removeItem("cart");
+        cart = [];
+        renderCart();
+    }
+}
+
+renderCart();
+
+</script>
+
+
+
+</body>
+</html>
+
+
+
+
+
+

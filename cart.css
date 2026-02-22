@@ -1,0 +1,82 @@
+/* Body Styling */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Cart Container */
+#cart-items {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Each Cart Item */
+#cart-items div {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+#cart-items div:hover {
+    transform: scale(1.02);
+}
+
+/* Image */
+#cart-items img {
+    border-radius: 8px;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    margin-top: 5px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+/* Quantity Buttons */
+button:hover {
+    opacity: 0.8;
+}
+
+/* Remove Button */
+button[style*="red"] {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+button[style*="red"]:hover {
+    background-color: #e60000;
+}
+
+/* Checkout Button */
+#checkout-section button {
+    background-color: #28a745;
+    color: white;
+    border-radius: 8px;
+    display: block;
+    margin: 20px auto;
+}
+
+#checkout-section button:hover {
+    background-color: #218838;
+}
+
+/* Total Text */
+h3 {
+    text-align: right;
+    margin-top: 20px;
+}
